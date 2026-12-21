@@ -662,3 +662,28 @@ header {
     transition: none !important;
   }
 }
+
+/* Navbar tabs */
+[hidden] { display: none !important; }
+
+.tabs { position: relative; display: flex; gap: 2rem; }
+.tabs a { padding: 8px 2px; font-weight: 700; color: var(--muted); transition: color 0.25s; }
+.tabs a:hover, .tabs a.active { color: var(--black); }
+.tab-line {
+  position: absolute; left: 0; bottom: 0; width: 0; height: 2px;
+  background: var(--black);
+  transition: transform 0.35s ease, width 0.35s ease;
+}
+
+.view-in { animation: viewIn 0.45s ease-out both; }
+@keyframes viewIn {
+  from { opacity: 0; transform: translateX(var(--from, 28px)); }
+  to { opacity: 1; transform: none; }
+}
+main { overflow-x: clip; }
+
+@media (max-width: 600px) {
+  :root { --header-h: 104px; }
+  .nav { flex-wrap: wrap; align-content: center; row-gap: 6px; }
+  .tabs { order: 3; width: 100%; justify-content: center; }
+}
