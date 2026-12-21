@@ -8,15 +8,20 @@ const PRODUCTS = [
 ];
 // Roll Perfume section
 const ROLL_PRODUCTS = [
-  { name: "Musk Candy", price: 35, size: "30 ml", image: "Image/Musk Candy.jpeg" },
-  { name: "Musk Roman", price: 35, size: "30 ml", image: "Image/Musk Roman.jpeg" },
+  { name: "Musk Candy", price: 35, size: "3 ml", image: "Image/Musk Candy.jpeg" },
+  { name: "Musk Roman", price: 35, size: "3 ml", image: "Image/Musk Roman.jpeg" },
 ];
-const ALL_PRODUCTS = PRODUCTS.concat(ROLL_PRODUCTS);
+// Men's Perfumes section (عدّل الاسم والسعر والصورة من هنا)
+const MEN_PRODUCTS = [
+  { name: "Strong With You",   price: 150, image: "Image/Olympea.jpeg" },
+  { name: "Megamare",          price: 150, image: "Image/Olympea.jpeg" },
+];
+const ALL_PRODUCTS = PRODUCTS.concat(MEN_PRODUCTS, ROLL_PRODUCTS);
 
-const WHATSAPP_NUMBER = "+20 11 51557140";
+const WHATSAPP_NUMBER = "+20 109 716 0414";
 const INSTAGRAM_ACCOUNT = "https://www.instagram.com/_wahmm._?stkn=Nzl4cmlxa3Nwa3c5&utm_source=qr";
 
-const $ = (s) => document.querySelector(s);
+const $ = (s) => document.querySelector(s); 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const money = (n) => `${n.toFixed(2)} ج`;
 
@@ -65,9 +70,16 @@ function preloadImage(url) {
   });
 }
 
+// لو الصورة لسه مش موجودة يظهر مكانها "Coming Soon"
+const PLACEHOLDER = `<div class="no-img-placeholder"><i class="ri-image-line"></i><span>Coming Soon</span></div>`;
+function showPlaceholder(img) {
+  img.parentNode.outerHTML = PLACEHOLDER;
+}
+
 function loadProductsWithSkeleton() {
   // Show products immediately; each image fades in as it arrives (no blocking preload)
   renderProducts();
+  renderProducts("#menlist", MEN_PRODUCTS, false);
   renderProducts("#rolllist", ROLL_PRODUCTS, false);
 }
 
@@ -77,9 +89,9 @@ function renderProducts(selector = "#productlist", items = PRODUCTS, priority = 
   list.innerHTML = items.map((p, idx) => {
     const imgHtml = p.image
       ? `<div class="product-img-wrapper shimmer">
-           <img src="${esc(encodeURI(p.image))}" alt="${esc(p.name)}" width="300" height="300" ${priority && idx < 4 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" onload="this.classList.add('loaded');this.parentNode.classList.remove('shimmer')" onerror="this.parentNode.classList.remove('shimmer');this.style.display='none'">
+           <img src="${esc(encodeURI(p.image))}" alt="${esc(p.name)}" width="300" height="300" ${priority && idx < 4 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" onload="this.classList.add('loaded');this.parentNode.classList.remove('shimmer')" onerror="showPlaceholder(this)">
          </div>`
-      : `<div class="no-img-placeholder"><i class="ri-image-line"></i><span>Coming Soon</span></div>`;
+      : PLACEHOLDER;
     return `
     <article class="product product-card-loaded" style="animation-delay: ${idx * 0.04}s">
       ${imgHtml}
@@ -142,7 +154,7 @@ function renderCart() {
     total += i.price * i.quantity;
     const n = esc(i.name);
     const imgHtml = i.image
-      ? `<img src="${esc(encodeURI(i.image))}" alt="${n}" width="80" height="80" loading="lazy" decoding="async">`
+      ? `<img src="${esc(encodeURI(i.image))}" alt="${n}" width="80" height="80" loading="lazy" decoding="async" onerror="this.outerHTML='<div class=&quot;cart-no-img&quot;><i class=&quot;ri-image-line&quot;></i></div>'">`
       : `<div class="cart-no-img"><i class="ri-image-line"></i></div>`;
     return `
     <div class="cart-item">
