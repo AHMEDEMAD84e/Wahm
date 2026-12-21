@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#F0E2D4">
-<title>Wahm — Luxury Women's Perfumes</title>
+<title>Wahm — Luxury Perfumes</title>
 <meta name="description" content="Wahm — luxury perfumes for women and men.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,6 +20,12 @@
 <header>
   <div class="nav container">
     <a href="index.html" class="logo">Wahm</a>
+    <nav class="tabs" aria-label="Sections">
+      <a href="#women" data-tab="women">Women</a>
+      <a href="#men" data-tab="men">Men</a>
+      <a href="#roll" data-tab="roll">Roll</a>
+      <span class="tab-line" aria-hidden="true"></span>
+    </nav>
     <div>
       <a href="cart.html" aria-label="Cart"><i class="ri-shopping-bag-line" id="cart-icon"><span id="cart-count">0</span></i></a>
     </div>
@@ -29,11 +35,15 @@
   <section class="home" data-title="Wahm">
 
   </section>
-  <section class="products container" id="products">
+  <section class="products container" id="sec-women" data-view="women">
     <h1 class="heading">Women's Perfumes</h1>
     <div class="product-container" id="productlist"></div>
   </section>
-  <section class="products container" id="roll-perfume">
+  <section class="products container" id="sec-men" data-view="men">
+    <h2 class="heading">Men's Perfumes</h2>
+    <div class="product-container" id="menlist"></div>
+  </section>
+  <section class="products container" id="sec-roll" data-view="roll">
     <h2 class="heading">Roll Perfume</h2>
     <div class="product-container" id="rolllist"></div>
   </section>
