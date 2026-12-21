@@ -17,12 +17,20 @@
 <header>
   <div class="nav container">
     <a href="index.html" class="logo">Wahm</a>
+    <nav class="tabs" aria-label="Sections">
+      <a href="index.html#women" data-tab="women">Women</a>
+      <a href="index.html#men" data-tab="men">Men</a>
+      <a href="index.html#roll" data-tab="roll">Roll</a>
+      <span class="tab-line" aria-hidden="true"></span>
+    </nav>
     <div>
       <a href="cart.html" aria-label="Cart"><i class="ri-shopping-bag-line" id="cart-icon"><span id="cart-count">0</span></i></a>
     </div>
   </div>
 </header>
-<main class="container">
+<main>
+  <section class="home" aria-hidden="true"></section>
+  <div class="container">
   <h1 class="cart-title">Shopping cart</h1>
   <div class="cart-box">
     <div id="cartItems"></div>
@@ -31,6 +39,7 @@
       <button class="checkout-btn whatsapp-btn" id="checkout-btn"><i class="ri-whatsapp-line"></i> Order on WhatsApp</button>
       <button class="checkout-btn insta-btn" id="checkout-insta-btn"><i class="ri-instagram-line"></i> Order on Instagram</button>
     </aside>
+  </div>
   </div>
 </main>
 <footer class="footer">
