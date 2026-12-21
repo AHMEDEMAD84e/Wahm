@@ -13,8 +13,8 @@ const ROLL_PRODUCTS = [
 ];
 // Men's Perfumes section (عدّل الاسم والسعر والصورة من هنا)
 const MEN_PRODUCTS = [
-  { name: "Strong With You",   price: 150, image: "Image/Olympea.jpeg" },
-  { name: "Megamare",          price: 150, image: "Image/Olympea.jpeg" },
+  { name: "Strong With You",   price: 150, image: "Image/Megamare.png" },
+  { name: "Megamare",          price: 150, image: "Image/Megamare.png" },
 ];
 const ALL_PRODUCTS = PRODUCTS.concat(MEN_PRODUCTS, ROLL_PRODUCTS);
 
