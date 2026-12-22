@@ -687,3 +687,13 @@ main { overflow-x: clip; }
   .nav { flex-wrap: wrap; align-content: center; row-gap: 6px; }
   .tabs { order: 3; width: 100%; justify-content: center; }
 }
+
+/* مفيش بيج يظهر تحت الفوتر */
+html { background: var(--page); }
+html.at-bottom { background: var(--black); }
+.footer { padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
+
+/* آخر الصفحة أسود بس: الخلفية السودا تحت، والبيج للمحتوى بس */
+body { background: var(--black); min-height: 100vh; min-height: 100dvh; }
+main { background: var(--page); padding-bottom: 3rem; }
+.footer { margin-top: 0; }
