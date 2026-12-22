@@ -8,19 +8,21 @@ const PRODUCTS = [
 ];
 // Roll Perfume section
 const ROLL_PRODUCTS = [
-  { name: "Baccarat Rouge Roll", price: 35, size: "3 ml", image: "Image/Musk Roman.jpeg" },
-  { name: "Burberry Her Roll", price: 35, size: "3 ml", image: "Image/Musk Roman.jpeg" },
-  { name: "Khamra Roll", price: 35, size: "3 ml", image: "Image/Musk Roman.jpeg" },
-  { name: "Olympea Roll", price: 35, size: "3 ml", image: "Image/Musk Roman.jpeg" },
-  { name: "Victoria Coconut Roll", price: 35, size: "3 ml", image: "Image/Musk Roman.jpeg" },
-  { name: "Yara Candy Roll", price: 35, size: "3 ml", image: "Image/Musk Roman.jpeg" },
-  { name: "Strong With You Roll", price: 35, size: "3 ml", image: "Image/Musk Roman.jpeg" },
-  { name: "Megamare Roll", price: 35, size: "3 ml", image: "Image/Musk Roman.jpeg" },
+  { name: "Baccarat Rouge Roll", price: 35, size: "3 ml", image: "Image/Musk Candy.jpeg" },
+  { name: "Burberry Her Roll", price: 35, size: "3 ml", image: "Image/Musk Candy.jpeg" },
+  { name: "Khamra Roll", price: 35, size: "3 ml", image: "Image/Musk Candy.jpeg" },
+  { name: "Olympea Roll", price: 35, size: "3 ml", image: "Image/Musk Candy.jpeg" },
+  { name: "Victoria Coconut Roll", price: 35, size: "3 ml", image: "Image/Musk Candy.jpeg" },
+  { name: "Yara Candy Roll", price: 35, size: "3 ml", image: "Image/Musk Candy.jpeg" },
+  { name: "Strong With You Roll", price: 35, size: "3 ml", image: "Image/Musk Candy.jpeg" },
+  { name: "Megamare Roll", price: 35, size: "3 ml", image: "Image/Musk Candy.jpeg" },
+  { name: "Musk Candy", price: 35, size: "3 ml", image: "Image/Musk Candy.jpeg" },
+  { name: "Musk Roman", price: 35, size: "3 ml", image: "Image/Musk Roman.jpeg" },
 ];
 // Men's Perfumes section (عدّل الاسم والسعر والصورة من هنا)
 const MEN_PRODUCTS = [
   { name: "Strong With You",   price: 150, image: "Image/Megamare.png" },
-  { name: "Megamare",          price: 150, image: "Image/Megamare.png" },
+  { name: "Megamare",          price: 170, image: "Image/Megamare.png" },
 ];
 const ALL_PRODUCTS = PRODUCTS.concat(MEN_PRODUCTS, ROLL_PRODUCTS);
 
